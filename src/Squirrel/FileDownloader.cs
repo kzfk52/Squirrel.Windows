@@ -26,6 +26,7 @@ namespace Squirrel
                 var failedUrl = default(string);
 
                 var lastSignalled = DateTime.MinValue;
+                wc.Headers.Add("user-agent", "Mozilla/4.0 (compatible; Squirrel 2.0.1; DownloadFile)");
                 wc.DownloadProgressChanged += (sender, args) => {
                     var now = DateTime.Now;
 

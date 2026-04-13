@@ -365,6 +365,8 @@ namespace Squirrel.Update
                             }
 
                             this.Log().Info("About to sign {0}", x.FullName);
+                            Thread.Sleep(1000);
+
                             await signPEFile(x.FullName, signingOpts);
                         }, 1)
                         .Wait();
@@ -413,6 +415,8 @@ namespace Squirrel.Update
 
             Utility.Retry(() =>
                 setPEVersionInfoAndIcon(targetSetupExe, new ZipPackage(package), setupIcon).Wait());
+
+            Thread.Sleep(1500);
 
             if (signingOpts != null) {
                 signPEFile(targetSetupExe, signingOpts).Wait();
@@ -597,6 +601,7 @@ namespace Squirrel.Update
                 if (!File.Exists(exe)) exe = "signtool.exe";
             }
 
+            Console.WriteLine($"__call {exe} => signingOpts={signingOpts} exePath={exePath}");
             var processResult = await Utility.InvokeProcessAsync(exe,
                 String.Format("sign {0} \"{1}\"", signingOpts, exePath), CancellationToken.None);
 

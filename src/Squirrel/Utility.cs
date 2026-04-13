@@ -115,12 +115,14 @@ namespace Squirrel
             ServicePointManager.SecurityProtocol &= ~SecurityProtocolType.Ssl3;
 
             var ret = new WebClient();
+            ret.Headers.Add("user-agent", "Mozilla/4.0 (compatible; Squirrel 2.0.1; CreateWebClient)");
             var wp = WebRequest.DefaultWebProxy;
             if (wp != null) {
                 wp.Credentials = CredentialCache.DefaultCredentials;
                 ret.Proxy = wp;
             }
 
+            
             return ret;
         }
 

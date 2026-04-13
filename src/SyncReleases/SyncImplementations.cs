@@ -115,7 +115,18 @@ namespace SyncReleases
 
             Console.WriteLine("Downloading release from {0}", remoteUrl);
             var wc = new NotBrokenWebClient();
-            await wc.DownloadFileTaskAsync(remoteUrl, localPath);
+
+            try
+            {
+                await wc.DownloadFileTaskAsync(remoteUrl, localPath);
+
+            }catch(WebException ex)
+            {
+                var resp = new StreamReader(ex.Response.GetResponseStream()).ReadToEnd();
+                Console.WriteLine($"ERR={ex.Status}");
+                Console.WriteLine($"resp\n{resp}");
+                throw ex;
+            }
         }
 
         static Tuple<string, string> nwoFromRepoUrl(string repoUrl)
@@ -160,6 +171,7 @@ namespace SyncReleases
             if (hwr == null) return wr;
 
             hwr.AllowAutoRedirect = true;
+            hwr.UserAgent = "Mozilla/4.0 (compatible; Squirrel 2.0.1; NotBrokenWebClient)";
             hwr.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate;
             return hwr;
         }
